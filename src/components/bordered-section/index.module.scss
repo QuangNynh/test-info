@@ -1,0 +1,49 @@
+$border-color: rgba(255, 255, 255, 0.35);
+
+.mainContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: 100%;
+
+  border-left: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+  border-right: 1px solid $border-color;
+  border-radius: 0px;
+
+  .childrenContainer {
+    padding: 1em;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: row;
+    width: 100% !important;
+
+    .headerBorderBefore {
+      border-top: 1px solid $border-color;
+      width: 1em;
+    }
+
+    .headerTitle {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.25em;
+      width: fit-content;
+      height: 2em;
+      margin: -1em 0.5em 0em 0.5em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 1em;
+      font-weight: 600;
+    }
+
+    .headerBorderAfter {
+      border-top: 1px solid $border-color;
+      width: 1em;
+      flex-grow: 2;
+    }
+  }
+}

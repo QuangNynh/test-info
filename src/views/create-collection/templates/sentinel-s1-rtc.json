@@ -1,0 +1,210 @@
+{
+    "collection": {
+        "id": "",
+        "type": "Collection",
+        "links": [
+            {
+                "rel": "license",
+                "href": "https://creativecommons.org/licenses/by/4.0/",
+                "title": "CC BY 4.0"
+            }
+        ],
+        "title": "",
+        "assets": {
+            "thumbnail": {
+                "href": "https://aetosky.s3.ap-southeast-1.amazonaws.com/catalog/assets/thumbnails/sentinel-1-rtc.png",
+                "type": "image/png",
+                "roles": [
+                    "thumbnail"
+                ],
+                "title": "Sentinel 1 RTC"
+            }
+        },
+        "extent": {
+            "spatial": {
+                "bbox": [
+                    [
+                        -180,
+                        -90,
+                        180,
+                        90
+                    ]
+                ]
+            },
+            "temporal": {
+                "interval": [
+                    [
+                        "2014-10-10T00:28:21Z",
+                        null
+                    ]
+                ]
+            }
+        },
+        "license": "CC-BY-4.0",
+        "keywords": [
+            "ESA",
+            "Copernicus",
+            "Sentinel",
+            "C-Band",
+            "SAR",
+            "RTC"
+        ],
+        "providers": [
+            {
+                "url": "https://aetosky.com",
+                "name": "Aetos-X",
+                "roles": [
+                    "processor"
+                ]
+            }
+        ],
+        "summaries": {},
+        "description": "",
+        "short_description": "",
+        "item_assets": {
+            "vh": {
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+                "roles": [
+                    "data"
+                ],
+                "title": "VH: vertical transmit, horizontal receive",
+                "description": "Terrain-corrected gamma naught values of signal transmitted with vertical polarization and received with horizontal polarization with radiometric terrain correction applied.",
+                "raster:bands": [
+                    {
+                        "nodata": 0,
+                        "data_type": "float32",
+                        "spatial_resolution": 10
+                    }
+                ]
+            },
+            "vv": {
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+                "roles": [
+                    "data"
+                ],
+                "title": "VV: vertical transmit, vertical receive",
+                "description": "Terrain-corrected gamma naught values of signal transmitted with vertical polarization and received with vertical polarization with radiometric terrain correction applied.",
+                "raster:bands": [
+                    {
+                        "nodata": 0,
+                        "data_type": "float32",
+                        "spatial_resolution": 10
+                    }
+                ]
+            }
+        },
+        "stac_version": "1.0.0",
+        "stac_extensions": [
+            "https://stac-extensions.github.io/sar/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+        ]
+    },
+    "ingest": {
+        "template_name": "ingest-s1",
+        "parameters": [
+            {
+                "name": "AWS_TARGET_ENDPOINT_URL",
+                "value": ""
+            },
+            {
+                "name": "AWS_TARGET_BUCKET",
+                "value": ""
+            },
+            {
+                "name": "AWS_TARGET_ACCESS_KEY_ID",
+                "value": ""
+            },
+            {
+                "name": "AWS_TARGET_SECRET_ACCESS_KEY",
+                "value": ""
+            },
+            {
+                "name": "VH_FILE_NAME",
+                "value": "VH.tif"
+            },
+            {
+                "name": "VV_FILE_NAME",
+                "value": "VV.tif"
+            },
+            {
+                "name": "THUMBNAIL_FILE_NAME",
+                "value": "thumbnail.webp"
+            },
+            {
+                "name": "TILE_JSON_FILE_NAME",
+                "value": "tilejson.json"
+            },
+            {
+                "name": "AWS_S1_MANIFEST_FILE",
+                "value": "manifest.safe"
+            },
+            {
+                "name": "ASSET_PREFIX_URL",
+                "value": "https://data.eofactory.ai"
+            },
+            {
+                "name": "EXPRESSION",
+                "value": "0.03+log(10e-4-log(0.05/(0.02+2*vv)));0.05+exp(0.25*(log(0.01+2*vv)+log(0.02+5*vh)));1-log(0.05/(0.045-0.9*vv))"
+            },
+            {
+                "name": "RED_SCALE",
+                "value": "0,0.8"
+            },
+            {
+                "name": "GREEN_SCALE",
+                "value": "0,1"
+            },
+            {
+                "name": "BLUE_SCALE",
+                "value": "0,1"
+            },
+            {
+                "name": "BAND_FILES",
+                "value": "VH.tif,VV.tif"
+            },
+            {
+                "name": "ASSET_NAMES",
+                "value": "vh,vv"
+            },
+            {
+                "name": "STAC_FILE",
+                "value": "stac.json"
+            },
+            {
+                "name": "STAC_URL",
+                "value": ""
+            },
+            {
+                "name": "STAC_API_KEY",
+                "value": ""
+            },
+            {
+                "name": "STAC_COLLECTION",
+                "value": ""
+            },
+            {
+                "name": "TITILER_URL",
+                "value": "https://tile.sea.eofactory.ai"
+            },
+            {
+                "name": "START_DATE",
+                "value": ""
+            },
+            {
+                "name": "END_DATE",
+                "value": ""
+            },
+            {
+                "name": "IDS",
+                "value": ""
+            },
+            {
+                "name": "REPLACE",
+                "value": "YES"
+            }
+        ],
+        "description": "Ingest Sentinel 1"
+    }
+}

@@ -1,0 +1,12 @@
+Dockerfile
+.dockerignore
+docker-compose*
+
+README.md
+
+build
+node_modules
+dist
+
+.git
+.git*
